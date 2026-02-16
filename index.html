@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Código Secreto de Zarelly ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --dark: #2b0d12;
+            --bg: #fff5f7;
+        }
+
+        body {
+            margin: 0; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg); font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white; padding: 40px 30px; border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.15);
+            text-align: center; max-width: 380px; width: 90%;
+            border: 2px solid var(--pink);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--pink); font-size: 2.8rem; margin: 0 0 10px 0; }
+        
+        .instruction { font-size: 1rem; color: #590d22; font-weight: 500; margin-bottom: 20px; }
+
+        .hint-card {
+            background: #fff0f3; border: 1px dashed var(--pink);
+            padding: 20px; text-align: left; border-radius: 15px;
+            margin-bottom: 25px; font-size: 0.9rem; line-height: 1.6;
+        }
+
+        .hint-item { margin-bottom: 12px; display: flex; gap: 10px; }
+        .hint-num { background: var(--pink); color: white; min-width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; }
+
+        .code-inputs { display: flex; gap: 12px; justify-content: center; margin-bottom: 30px; }
+
+        .digit {
+            width: 55px; height: 70px; font-size: 2.2rem; text-align: center;
+            border: 2px solid #ffccd5; border-radius: 15px;
+            background: white; color: var(--pink); font-weight: bold; outline: none;
+            transition: 0.3s;
+        }
+
+        .digit:focus { border-color: var(--pink); box-shadow: 0 0 15px rgba(255, 77, 109, 0.2); transform: translateY(-5px); }
+
+        .btn-open {
+            background: var(--pink); color: white; border: none;
+            padding: 15px 40px; border-radius: 50px; font-size: 1.2rem;
+            font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn-open:hover { background: #ff758f; transform: scale(1.02); }
+
+        /* Pantalla de Éxito */
+        #success-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--pink); color: white; z-index: 100;
+            flex-direction: column; align-items: center; justify-content: center;
+            padding: 40px; text-align: center;
+        }
+
+        .big-heart { font-size: 100px; margin-bottom: 20px; animation: pulse 1.2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        
+        .letter { font-family: 'Dancing Script', cursive; font-size: 1.9rem; line-height: 1.4; max-width: 600px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="game-ui">
+    <h1>El Cofre de José ❤️</h1>
+    <p class="instruction">Zarelly, para abrir este cofre necesitas los 4 números que definen nuestro destino:</p>
+    
+    <div class="hint-card">
+        <div class="hint-item">
+            <div class="hint-num">1</div>
+            <div>El número del mes en que el destino decidió que nuestras vidas se cruzaran.</div>
+        </div>
+        <div class="hint-item">
+            <div class="hint-num">2</div>
+            <div>El primer dígito del día en que me hiciste el hombre más feliz del mundo.</div>
+        </div>
+        <div class="hint-item">
+            <div class="hint-num">3</div>
+            <div>Ese número especial que siempre mencionamos al hablar de nuestro futuro juntos.</div>
+        </div>
+        <div class="hint-item">
+            <div class="hint-num">4</div>
+            <div>El número final del año en que te convertiste en mi razón de ser.</div>
+        </div>
+    </div>
+
+    <div class="code-inputs">
+        <input type="text" maxlength="1" class="digit" id="v1" inputmode="numeric">
+        <input type="text" maxlength="1" class="digit" id="v2" inputmode="numeric">
+        <input type="text" maxlength="1" class="digit" id="v3" inputmode="numeric">
+        <input type="text" maxlength="1" class="digit" id="v4" inputmode="numeric">
+    </div>
+
+    <button class="btn-open" onclick="unlock()">DESCIFRAR MI AMOR 🎁</button>
+</div>
+
+<div id="success-screen">
+    <div class="big-heart">💖</div>
+    <div class="letter">
+        ¡Código descifrado!<br><br>
+        Zarelly, aunque este cofre tenía una combinación, mi corazón por ti siempre ha estado abierto de par en par.<br><br>
+        Gracias por ser mi mejor historia. ¡Te amo infinito!
+    </div>
+    <button onclick="location.reload()" style="background:white; color:var(--pink); border:none; padding:12px 25px; border-radius:20px; margin-top:30px; font-weight:bold; cursor:pointer;">Volver a jugar</button>
+</div>
+
+<script>
+    const CORRECT_CODE = "4135";
+    const inputs = document.querySelectorAll('.digit');
+
+    // Auto-focus al siguiente campo
+    inputs.forEach((input, index) => {
+        input.addEventListener('input', () => {
+            if (input.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+    });
+
+    function unlock() {
+        let enteredCode = "";
+        inputs.forEach(input => enteredCode += input.value);
+
+        if (enteredCode === CORRECT_CODE) {
+            // Explosión de confeti
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            document.getElementById('success-screen').style.display = 'flex';
+        } else {
+            // Efecto de error
+            const container = document.getElementById('game-ui');
+            container.style.animation = 'none';
+            container.offsetHeight; 
+            container.style.animation = 'shake 0.5s';
+            alert("Ese código no abre mi corazón... ¡Inténtalo de nuevo, amor! ❤️");
+            inputs.forEach(input => input.value = "");
+            inputs[0].focus();
+        }
+    }
+</script>
+
+<style>
+    @keyframes shake {
+        0%, 100% {transform: translateX(0);}
+        25% {transform: translateX(-10px);}
+        75% {transform: translateX(10px);}
+    }
+</style>
+
+</body>
+</html>
